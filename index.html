@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة الصف الثالث المتوسط — المنهج السعودي</title>
+  <style>
+    :root {
+      --green-dark: #0f5132;
+      --green-main: #157347;
+      --green-light: #e8f5ee;
+      --gold: #d4af37;
+      --bg-page: #f3f7f5;
+      --card-bg: #ffffff;
+      --text-main: #16221b;
+      --text-muted: #55665d;
+      --border: #d8e4dd;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --success: #067647;
+      --success-bg: #ecfdf3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      touch-action: manipulation;
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: #fff;
+      padding: 18px 20px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-sa {
+      background: #fff;
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .brand-title p {
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .student-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      min-height: 44px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--green-dark);
+    }
+
+    .btn-primary {
+      background: var(--green-main);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 22px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 81, 50, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .hero-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-head h2 {
+      font-size: 1.5rem;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .hero-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .name-box {
+      background: var(--green-light);
+      border: 1.5px solid #bfe0cd;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .name-box label {
+      display: block;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 12px 14px;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid #9ec9b0;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px rgba(21, 115, 71, 0.15);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+
+    .section-label {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .option-card {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 68px;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .option-card.active {
+      border-color: var(--green-main);
+      background: var(--green-light);
+    }
+
+    .option-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--green-dark);
+    }
+
+    .option-card span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .start-wrap {
+      text-align: center;
+    }
+
+    .start-btn {
+      width: 100%;
+      max-width: 360px;
+      padding: 14px 22px;
+      font-size: 1.05rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mini-tag {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 1px solid #c3e2d1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .timer-badge {
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #b8dac6;
+    }
+
+    .timer-badge.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecdca;
+    }
+
+    .question-banner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      align-items: center;
+      background: linear-gradient(135deg, #f6fbf8, #e8f5ee);
+      border: 1.5px solid #c5e3d2;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .question-banner.text-only {
+      grid-template-columns: 1fr;
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .question-visual {
+      background: #fff;
+      border: 1.5px solid #d2e8dc;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      box-shadow: 0 4px 14px rgba(15, 81, 50, 0.06);
+    }
+
+    .question-visual svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+    }
+
+    .choices-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      padding: 14px 16px;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--green-main);
+      background: var(--green-light);
+    }
+
+    .choice-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .feedback-box.bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .quiz-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-box {
+      text-align: center;
+    }
+
+    .score-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--green-main);
+      margin: 10px 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: auto;
+    }
+
+    .footer-sa {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: var(--green-light);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-3, .grid-2, .question-banner {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 18px;
+      }
+      .question-text {
+        font-size: 1.06rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <div class="badge-sa">SA</div>
+        <div class="brand-title">
+          <h1 id="uiTitle">🎓 مسابقة الصف الثالث المتوسط</h1>
+          <p id="uiSubtitle">🇸🇦 المنهج الدراسي السعودي • تحدي المعرفة والتفوق</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span class="student-pill" id="headerPlayerBadge">👤 المشارك: لم يُدخل بعد</span>
+        <button type="button" class="btn btn-light" id="langToggleBtn">🌐 English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- شاشة البداية وإدخال اسم الطالب -->
+    <section class="card" id="setupScreen">
+      <div class="hero-head">
+        <h2 id="uiWelcome">🏆 أهلاً بك يا بطل! مستعد للتحدي؟</h2>
+        <p id="uiWelcomeSub">اكتب اسمك ثم حدد مستوى الصعوبة والمادة الدراسية لبدء الاختبار التفاعلي</p>
+      </div>
+
+      <div class="name-box">
+        <label for="playerNameInput" id="uiNameLabel">✍️ اسم الطالب المشارك</label>
+        <input
+          type="text"
+          id="playerNameInput"
+          class="name-input"
+          maxlength="50"
+          autocomplete="name"
+        />
+        <div class="error-msg" id="nameError"></div>
+      </div>
+
+      <div class="section-label" id="uiDiffLabel">⚡ اختر مستوى الصعوبة (تتغير الأسئلة حسب المستوى):</div>
+      <div class="grid-3" id="difficultyGrid">
+        <button type="button" class="option-card active" data-diff="easy">
+          <strong>🟢 سهل</strong>
+          <span>⏱️ 35 ثانية • أسئلة أساسية ومباشرة</span>
+        </button>
+        <button type="button" class="option-card" data-diff="medium">
+          <strong>🟡 متوسط</strong>
+          <span>⏱️ 25 ثانية • أسئلة تطبيقية متنوعة</span>
+        </button>
+        <button type="button" class="option-card" data-diff="hard">
+          <strong>🔴 صعب</strong>
+          <span>⏱️ 15 ثانية • أسئلة تفكير وتحدي</span>
+        </button>
+      </div>
+
+      <div class="section-label" id="uiSubLabel">📚 اختر المادة الدراسية (8 أسئلة لكل مادة):</div>
+      <div class="grid-2" id="subjectGrid">
+        <button type="button" class="option-card active" data-sub="all">
+          <strong>🏅 تحدي شامل (جميع المواد)</strong>
+          <span>أسئلة متنوعة من المواد السبع (8 أسئلة لكل مادة)</span>
+        </button>
+        <button type="button" class="option-card" data-sub="math">
+          <strong>📐 الرياضيات</strong>
+          <span>8 أسئلة • المعادلات، الدوال، الهندسة، والميل</span>
+        </button>
+        <button type="button" class="option-card" data-sub="science">
+          <strong>🔬 العلوم</strong>
+          <span>8 أسئلة • الذرة، الجدول الدوري، الكهرباء، والحركة</span>
+        </button>
+        <button type="button" class="option-card" data-sub="arabic">
+          <strong>📖 لغتي الخالدة</strong>
+          <span>8 أسئلة • المشتقات، التوكيد، الإملاء، والإعراب</span>
+        </button>
+        <button type="button" class="option-card" data-sub="english">
+          <strong>🔤 اللغة الإنجليزية (English)</strong>
+          <span>8 أسئلة • Grammar &amp; Vocabulary</span>
+        </button>
+        <button type="button" class="option-card" data-sub="islamic">
+          <strong>🕌 الدراسات الإسلامية</strong>
+          <span>8 أسئلة • التوحيد، التفسير، الحديث، والفقه</span>
+        </button>
+        <button type="button" class="option-card" data-sub="social">
+          <strong>🗺️ الدراسات الاجتماعية</strong>
+          <span>8 أسئلة • جغرافيا المملكة، التاريخ، والأنظمة</span>
+        </button>
+        <button type="button" class="option-card" data-sub="digital">
+          <strong>💻 المهارات الرقمية</strong>
+          <span>8 أسئلة • الخوارزميات، بايثون، والأمن السيبراني</span>
+        </button>
+      </div>
+
+      <div class="start-wrap">
+        <button type="button" class="btn btn-primary start-btn" id="startQuizBtn">🚀 ابدأ المسابقة الآن</button>
+      </div>
+    </section>
+
+    <!-- شاشة الأسئلة -->
+    <section class="card hidden" id="quizScreen">
+      <div class="quiz-meta">
+        <span id="playerInfoText">👤 الطالب: —</span>
+        <span id="progressText">📝 السؤال 1 من 5</span>
+        <span id="scoreText">⭐ النقاط: 0</span>
+        <span class="timer-badge" id="timerBadge">⏳ الوقت: 35 ث</span>
+      </div>
+
+      <div class="tag-row">
+        <span class="mini-tag" id="subjectTag">المادة</span>
+        <span class="mini-tag" id="diffTag">المستوى</span>
+      </div>
+
+      <div class="question-banner" id="questionBanner">
+        <div class="question-text" id="questionText"></div>
+        <div class="question-visual" id="questionVisual"></div>
+      </div>
+
+      <div class="choices-list" id="choicesList"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="quiz-footer-actions">
+        <button type="button" class="btn btn-outline" id="changePlayerBtn">🔄 تغيير الاسم / الإعدادات</button>
+        <button type="button" class="btn btn-primary" id="nextBtn" disabled>➡️ السؤال التالي</button>
+      </div>
+    </section>
+
+    <!-- شاشة النتيجة -->
+    <section class="card hidden" id="resultScreen">
+      <div class="result-box">
+        <h2 id="resultTitle">🎉 انتهى التحدي!</h2>
+        <p id="resultStudentLine"></p>
+        <div class="score-num" id="finalScoreText">0 / 0</div>
+        <p id="resultMessage"></p>
+        <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="playAgainBtn">🔁 أسئلة جديدة (إعادة المحاولة)</button>
+          <button type="button" class="btn btn-outline" id="backSetupBtn">⚙️ تغيير المادة أو الصعوبة</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>إعداد وتصميم المسابقة: الطالب : نايف صايل الحارثي • الصف الثالث المتوسط</div>
+    <div class="footer-sa">SA</div>
+  </footer>
+
+  <script>
+    const SUBJECT_NAMES = {
+      ar: {
+        all: "تحدي شامل",
+        math: "📐 الرياضيات",
+        science: "🔬 العلوم",
+        arabic: "📖 لغتي الخالدة",
+        english: "🔤 اللغة الإنجليزية",
+        islamic: "🕌 الدراسات الإسلامية",
+        social: "🗺️ الدراسات الاجتماعية",
+        digital: "💻 المهارات الرقمية"
+      },
+      en: {
+        all: "All Subjects",
+        math: "📐 Mathematics",
+        science: "🔬 Science",
+        arabic: "📖 Arabic Language",
+        english: "🔤 English",
+        islamic: "🕌 Islamic Studies",
+        social: "🗺️ Social Studies",
+        digital: "💻 Digital Skills"
+      }
+    };
+
+    const DIFF_NAMES = {
+      ar: { easy: "🟢 سهل", medium: "🟡 متوسط", hard: "🔴 صعب" },
+      en: { easy: "🟢 Easy", medium: "🟡 Medium", hard: "🔴 Hard" }
+    };
+
+    const VISUALS = {
+      atom: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="نموذج الذرة">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <ellipse cx="110" cy="70" rx="68" ry="26" fill="none" stroke="#157347" stroke-width="2.5" transform="rotate(-24 110 70)"/>
+          <ellipse cx="110" cy="70" rx="68" ry="26" fill="none" stroke="#0f5132" stroke-width="2.5" transform="rotate(24 110 70)"/>
+          <circle cx="110" cy="70" r="14" fill="#d4af37"/>
+          <text x="110" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f5132">نواة</text>
+          <circle cx="52" cy="48" r="8" fill="#157347"/>
+          <text x="52" y="51" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">-</text>
+          <circle cx="168" cy="92" r="8" fill="#157347"/>
+          <text x="168" y="95" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">-</text>
+        </svg>
+      `,
+      circuit: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="دائرة كهربائية">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <rect x="44" y="34" width="132" height="72" rx="10" fill="none" stroke="#0f5132" stroke-width="3"/>
+          <rect x="34" y="56" width="20" height="28" rx="4" fill="#d4af37"/>
+          <text x="44" y="74" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f5132">V</text>
+          <circle cx="176" cy="70" r="14" fill="#fff" stroke="#157347" stroke-width="3"/>
+          <text x="176" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#157347">R</text>
+          <text x="110" y="26" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f5132">قانون أوم: جـ = ت × م</text>
+        </svg>
+      `,
+      triangle: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="مثلث قائم الزاوية">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <polygon points="62,106 62,36 164,106" fill="#d1e7dd" stroke="#0f5132" stroke-width="3"/>
+          <rect x="62" y="94" width="12" height="12" fill="none" stroke="#0f5132" stroke-width="2"/>
+          <text x="48" y="74" font-size="13" font-weight="bold" fill="#0f5132">3</text>
+          <text x="112" y="122" font-size="13" font-weight="bold" fill="#0f5132">4</text>
+          <text x="122" y="66" font-size="13" font-weight="bold" fill="#b42318">جـ = ؟</text>
+        </svg>
+      `,
+      slope: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="مستوى إحداثي">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <line x1="110" y1="20" x2="110" y2="120" stroke="#7a9486" stroke-width="1.5"/>
+          <line x1="30" y1="70" x2="190" y2="70" stroke="#7a9486" stroke-width="1.5"/>
+          <line x1="55" y1="105" x2="165" y2="35" stroke="#157347" stroke-width="3"/>
+          <circle cx="82" cy="88" r="4.5" fill="#d4af37"/>
+          <circle cx="138" cy="52" r="4.5" fill="#d4af37"/>
+          <text x="110" y="132" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f5132">ميل المستقيم المار بنقطتين</text>
+        </svg>
+      `,
+      mapSa: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="خريطة المملكة">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <polygon points="56,36 154,32 174,78 134,112 72,94" fill="#157347" stroke="#0f5132" stroke-width="2.5"/>
+          <circle cx="118" cy="72" r="6" fill="#d4af37"/>
+          <text x="118" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">SA</text>
+          <text x="110" y="127" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f5132">المملكة العربية السعودية</text>
+        </svg>
+      `,
+      codeFlow: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="مخطط انسيابي">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <rect x="68" y="18" width="84" height="24" rx="12" fill="#157347"/>
+          <text x="110" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">البداية</text>
+          <line x1="110" y1="42" x2="110" y2="54" stroke="#0f5132" stroke-width="2"/>
+          <polygon points="110,54 156,74 110,94 64,74" fill="#fff8e1" stroke="#d4af37" stroke-width="2"/>
+          <text x="110" y="78" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f5132">شرط؟</text>
+          <line x1="110" y1="94" x2="110" y2="106" stroke="#0f5132" stroke-width="2"/>
+          <rect x="68" y="106" width="84" height="22" rx="6" fill="#0f5132"/>
+          <text x="110" y="121" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">النهاية</text>
+        </svg>
+      `
+    };
+
+    // 8 أسئلة كاملة لكل مادة من المواد السبع (المجموع = 56 سؤالاً)
+    const QUESTIONS = [
+      // ==================== الرياضيات (8 أسئلة) ====================
+      {
+        subject: "math",
+        diff: "easy",
+        q: "ما حل المعادلة الخطية: س + 9 = 17 ؟",
+        choices: ["س = 8", "س = 6", "س = 26", "س = 9"],
+        correct: "س = 8",
+        note: "بطرح 9 من الطرفين نجد أن س = 17 - 9 = 8."
+      },
+      {
+        subject: "math",
+        diff: "easy",
+        q: "إذا كانت د(س) = 3س - 1، فما قيمة د(4) ؟",
+        choices: ["11", "12", "13", "7"],
+        correct: "11",
+        note: "د(4) = 3(4) - 1 = 12 - 1 = 11."
+      },
+      {
+        subject: "math",
+        diff: "easy",
+        q: "ما قيمة (5)² في الرياضيات؟",
+        choices: ["25", "10", "15", "20"],
+        correct: "25",
+        note: "(5)² تعني 5 × 5 = 25."
+      },
+      {
+        subject: "math",
+        diff: "medium",
+        visual: "triangle",
+        q: "في المثلث القائم الزاوية المقابل، إذا كان طولا الساقين 3 و 4، فما طول الوتر (جـ)؟",
+        choices: ["5", "7", "6", "25"],
+        correct: "5",
+        note: "حسب نظرية فيثاغورس: جـ² = 3² + 4² = 9 + 16 = 25، إذن جـ = 5."
+      },
+      {
+        subject: "math",
+        diff: "medium",
+        visual: "slope",
+        q: "ما ميل المستقيم المار بالنقطتين (2 ، 3) و (4 ، 7) ؟",
+        choices: ["2", "4", "1", "0.5"],
+        correct: "2",
+        note: "الميل = (7 - 3) ÷ (4 - 2) = 4 ÷ 2 = 2."
+      },
+      {
+        subject: "math",
+        diff: "medium",
+        q: "ما حل المعادلة: 2س + 4 = 16 ؟",
+        choices: ["س = 6", "س = 8", "س = 10", "س = 4"],
+        correct: "س = 6",
+        note: "بطرح 4 يصبح 2س = 12، ثم بالقسمة على 2 نجد أن س = 6."
+      },
+      {
+        subject: "math",
+        diff: "hard",
+        q: "ما حل المتباينة: -2س + 5 < 11 ؟",
+        choices: ["س > -3", "س < -3", "س > 3", "س < 8"],
+        correct: "س > -3",
+        note: "نطرح 5 فتصبح -2س < 6، وعند القسمة على -2 نقلب إشارة المتباينة لتصبح س > -3."
+      },
+      {
+        subject: "math",
+        diff: "hard",
+        q: "ما الحد العاشر في المتتابعة الحسابية: 4 ، 9 ، 14 ، 19 ، ... ؟",
+        choices: ["49", "44", "54", "50"],
+        correct: "49",
+        note: "الحد النوني = 4 + (10 - 1) × 5 = 4 + 45 = 49."
+      },
+
+      // ==================== العلوم (8 أسئلة) ====================
+      {
+        subject: "science",
+        diff: "easy",
+        visual: "atom",
+        q: "ما الجسيمات سالبة الشحنة التي تدور حول نواة الذرة؟",
+        choices: ["الإلكترونات", "البروتونات", "النيوترونات", "الأيونات"],
+        correct: "الإلكترونات",
+        note: "الإلكترونات تحمل شحنة سالبة وتدور في مستويات الطاقة حول النواة."
+      },
+      {
+        subject: "science",
+        diff: "easy",
+        q: "تُسمى الصفوف الأفقية في الجدول الدوري الحديث بـ:",
+        choices: ["الدورات", "المجموعات", "العائلات", "النظائر"],
+        correct: "الدورات",
+        note: "الصفوف الأفقية تسمى دورات، والأعمدة الرأسية تسمى مجموعات."
+      },
+      {
+        subject: "science",
+        diff: "easy",
+        q: "ما وحدة قياس القوة في النظام الدولي للوحدات؟",
+        choices: ["النيوتن", "الجول", "الواط", "الأوم"],
+        correct: "النيوتن",
+        note: "تُقاس القوة بوحدة النيوتن (N)."
+      },
+      {
+        subject: "science",
+        diff: "medium",
+        visual: "circuit",
+        q: "حسب قانون أوم، إذا كان التيار 2 أمبير والمقاومة 6 أوم، فما مقدار الجهد الكهربائي؟",
+        choices: ["12 فولت", "3 فولت", "8 فولت", "4 فولت"],
+        correct: "12 فولت",
+        note: "الجهد (جـ) = التيار (ت) × المقاومة (م) = 2 × 6 = 12 فولت."
+      },
+      {
+        subject: "science",
+        diff: "medium",
+        q: "ما نوع التفاعل الكيميائي الذي تتحد فيه مادتان أو أكثر لتكوين مادة جديدة واحدة؟",
+        choices: ["تفاعل الاتحاد", "تفاعل التحلل", "تفاعل الإحلال", "تفاعل التعادل"],
+        correct: "تفاعل الاتحاد",
+        note: "في تفاعل الاتحاد تندمج مادتان أو أكثر لتكوين مركب واحد جديد."
+      },
+      {
+        subject: "science",
+        diff: "medium",
+        q: "أي مما يلي يُعد من العوامل المؤثرة في سرعة التفاعل الكيميائي؟",
+        choices: ["درجة الحرارة وتركيز المواد", "لون الوعاء فقط", "شكل المغناطيس", "ارتفاع المد والجزر"],
+        correct: "درجة الحرارة وتركيز المواد",
+        note: "زيادة درجة الحرارة وتركيز المواد المتفاعلة تزيد من سرعة التفاعل."
+      },
+      {
+        subject: "science",
+        diff: "hard",
+        q: "إذا تساوت ذرتان في العدد الذري واختلفتا في عدد النيوترونات، فإنهما تُسميان:",
+        choices: ["نظائر", "أيوانات", "مركبات", "فلزات انتقالية"],
+        correct: "نظائر",
+        note: "النظائر هي ذرات للعنصر نفسه تحتوي على العدد نفسه من البروتونات وتختلف في النيوترونات."
+      },
+      {
+        subject: "science",
+        diff: "hard",
+        q: "عندما تتضاعف سرعة جسم متحرك مرتين، فإن طاقته الحركية تتضاعف بمقدار:",
+        choices: ["4 مرات", "مرتين", "8 مرات", "تبقى ثابتة"],
+        correct: "4 مرات",
+        note: "الطاقة الحركية تتناسب طردياً مع مربع السرعة (2² = 4)."
+      },
+
+      // ==================== لغتي الخالدة (8 أسئلة) ====================
+      {
+        subject: "arabic",
+        diff: "easy",
+        q: "ما اسم الفاعل من الفعل الثلاثي (كَتَبَ)؟",
+        choices: ["كاتِب", "مكتوب", "كِتاب", "مَكْتَب"],
+        correct: "كاتِب",
+        note: "يصاغ اسم الفاعل من الفعل الثلاثي على وزن (فاعِل) مثل: كاتِب."
+      },
+      {
+        subject: "arabic",
+        diff: "easy",
+        q: "أي الكلمات الآتية تُعد اسم مفعول من الفعل (فُهِمَ)؟",
+        choices: ["مفهوم", "فاهم", "فَهْم", "مِفهام"],
+        correct: "مفهوم",
+        note: "يصاغ اسم المفعول من الفعل الثلاثي على وزن (مفعول) مثل: مفهوم."
+      },
+      {
+        subject: "arabic",
+        diff: "easy",
+        q: "ما ضد كلمة (التواضع)؟",
+        choices: ["التكبر", "السماحة", "الوقار", "الإنصاف"],
+        correct: "التكبر",
+        note: "التواضع عكسه التكبر والغرور."
+      },
+      {
+        subject: "arabic",
+        diff: "medium",
+        q: "ما نوع الأسلوب في قولنا: (حضر الطلابُ جميعُهم إلى المدرسة)؟",
+        choices: ["توكيد معنوي", "توكيد لفظي", "بدل مطابق", "عطف بيان"],
+        correct: "توكيد معنوي",
+        note: "كلمة (جميعهم) من ألفاظ التوكيد المعنوي المتصلة بضمير يعود على المؤكد."
+      },
+      {
+        subject: "arabic",
+        diff: "medium",
+        q: "لماذا كُتبت الهمزة المتوسطة على الواو في كلمة (مُؤْمِن)؟",
+        choices: [
+          "لأنها ساكنة وما قبلها مضموم",
+          "لأنها مضمومة وما قبلها ساكن",
+          "لأنها مفتوحة وما قبلها مكسور",
+          "لأنها ساكنة وما قبلها مفتوح"
+        ],
+        correct: "لأنها ساكنة وما قبلها مضموم",
+        note: "الضمة أقوى من السكون، لذلك تُرسم الهمزة على الواو."
+      },
+      {
+        subject: "arabic",
+        diff: "medium",
+        q: "ما وزن الفعل (استغفر) في الميزان الصرفي؟",
+        choices: ["استفعل", "افتعل", "انفعل", "تفاعل"],
+        correct: "استفعل",
+        note: "الفعل (استغفر) مزيد بثلاثة أحرف (الألف والسين والتاء) فوزنه استفعل."
+      },
+      {
+        subject: "arabic",
+        diff: "hard",
+        q: "ما إعراب كلمة (المتفوقاتِ) في جملة: (كرّمت المدرسةُ الطالباتِ المتفوقاتِ)؟",
+        choices: [
+          "نعت منصوب وعلامة نصبه الكسرة",
+          "نعت منصوب وعلامة نصبه الفتحة",
+          "حال منصوب وعلامة نصبه الكسرة",
+          "مفعول به ثانٍ منصوب"
+        ],
+        correct: "نعت منصوب وعلامة نصبه الكسرة",
+        note: "جمع المؤنث السالم يُنصب وعلامة نصبه الكسرة نيابة عن الفتحة."
+      },
+      {
+        subject: "arabic",
+        diff: "hard",
+        q: "أي الجمل الآتية تحوي صيغة مبالغة على وزن (فَعُول)؟",
+        choices: [
+          "المؤمنُ شَكورٌ لربه في السراء والضراء",
+          "العاملُ مِقدامٌ في عمله",
+          "الطالبُ حَذِرٌ من الأخطاء",
+          "العلماءُ ورثةُ الأنبياء"
+        ],
+        correct: "المؤمنُ شَكورٌ لربه في السراء والضراء",
+        note: "كلمة (شَكور) على وزن (فَعُول) وتدل على كثرة الشكر."
+      },
+
+      // ==================== اللغة الإنجليزية (8 أسئلة) ====================
+      {
+        subject: "english",
+        diff: "easy",
+        q: "اختر الإجابة الصحيحة لإكمال الجملة: She _____ to school every morning.",
+        choices: ["goes", "go", "going", "gone"],
+        correct: "goes",
+        note: "مع الفاعل المفرد (She) في المضارع البسيط نضيف (es) للفعل (go)."
+      },
+      {
+        subject: "english",
+        diff: "easy",
+        q: "ما جمع كلمة (Child) في اللغة الإنجليزية؟",
+        choices: ["Children", "Childs", "Childes", "Childrens"],
+        correct: "Children",
+        note: "كلمة Child من الجموع الشاذة وجمعها Children."
+      },
+      {
+        subject: "english",
+        diff: "easy",
+        q: "ما معنى كلمة (Library) باللغة العربية؟",
+        choices: ["مكتبة", "مختبر", "ملعب", "مطار"],
+        correct: "مكتبة",
+        note: "Library تعني مكتبة."
+      },
+      {
+        subject: "english",
+        diff: "medium",
+        q: "أكمل الجملة بصيغة المضارع التام: They have _____ in Riyadh since 2020.",
+        choices: ["lived", "live", "living", "lives"],
+        correct: "lived",
+        note: "بعد have/has نستخدم التصريف الثالث للفعل (Past Participle) وهو lived."
+      },
+      {
+        subject: "english",
+        diff: "medium",
+        q: "ما معنى كلمة (Achievement) باللغة العربية؟",
+        choices: ["إنجاز", "مغامرة", "مشكلة", "رحلة"],
+        correct: "إنجاز",
+        note: "Achievement تعني إنجاز أو نجاح محقق."
+      },
+      {
+        subject: "english",
+        diff: "medium",
+        q: "اختر الضمير الصحيح: This book belongs to me. It is _____.",
+        choices: ["mine", "my", "me", "ours"],
+        correct: "mine",
+        note: "ضمير الملكية الذي يأتي في نهاية الجملة دون اسم بعده هو mine."
+      },
+      {
+        subject: "english",
+        diff: "hard",
+        q: "اختر الصيغة الصحيحة للجملة الشرطية (Second Conditional): If I _____ enough time, I would learn Japanese.",
+        choices: ["had", "have", "will have", "having"],
+        correct: "had",
+        note: "في الحالة الشرطية الثانية نستخدم الماضي البسيط (had) بعد If و (would + مصدر) في جواب الشرط."
+      },
+      {
+        subject: "english",
+        diff: "hard",
+        q: "حوّل الجملة إلى المبني للمجهول (Passive): Ali wrote the report.",
+        choices: [
+          "The report was written by Ali.",
+          "The report is wrote by Ali.",
+          "The report were written by Ali.",
+          "The report was write by Ali."
+        ],
+        correct: "The report was written by Ali.",
+        note: "في الماضي البسيط للمبني للمجهول نستخدم (was/were + التصريف الثالث written)."
+      },
+
+      // ==================== الدراسات الإسلامية (8 أسئلة) ====================
+      {
+        subject: "islamic",
+        diff: "easy",
+        q: "إفراد الله تعالى بالعبادة كالدعاء والصلاة والذبح يُسمى توحيد:",
+        choices: ["الألوهية", "الربوبية", "الأسماء والصفات", "المتابعة"],
+        correct: "الألوهية",
+        note: "توحيد الألوهية هو إفراد الله بأفعال العباد التعبدية."
+      },
+      {
+        subject: "islamic",
+        diff: "easy",
+        q: "ما حكم صلاة الكسوف والخسوف؟",
+        choices: ["سنة مؤكدة", "فرض عين", "مباحة", "فرض كفاية"],
+        correct: "سنة مؤكدة",
+        note: "صلاة الكسوف والخسوف سنة مؤكدة عن النبي ﷺ."
+      },
+      {
+        subject: "islamic",
+        diff: "easy",
+        q: "كم عدد أركان الإسلام؟",
+        choices: ["خمسة أركان", "ستة أركان", "أربعة أركان", "سبعة أركان"],
+        correct: "خمسة أركان",
+        note: "أركان الإسلام خمسة كما ورد في الحديث الشريف."
+      },
+      {
+        subject: "islamic",
+        diff: "medium",
+        q: "ما شرطا قبول العمل الصالح عند الله تعالى؟",
+        choices: [
+          "الإخلاص لله ومتابعة النبي ﷺ",
+          "كثرة المال والجاه",
+          "الجهر بالعمل أمام الناس",
+          "السرعة في الأداء فقط"
+        ],
+        correct: "الإخلاص لله ومتابعة النبي ﷺ",
+        note: "لا يُقبل العمل الصالح إلا إذا كان خالصاً لوجه الله وموافقاً لسنة النبي ﷺ."
+      },
+      {
+        subject: "islamic",
+        diff: "medium",
+        q: "ما المقصود باليمين الغموس؟",
+        choices: [
+          "الحلف كذباً على أمر ماضٍ لاقتطاع حق",
+          "الحلف من غير قصد كقول: لا والله",
+          "الحلف على فعل أمر في المستقبل",
+          "النذر المطلق للصدقة"
+        ],
+        correct: "الحلف كذباً على أمر ماضٍ لاقتطاع حق",
+        note: "سميت غموساً لأنها تغمس صاحبها في الإثم وهي من كبائر الذنوب."
+      },
+      {
+        subject: "islamic",
+        diff: "medium",
+        q: "ما حكم صلاة الوتر؟",
+        choices: ["سنة مؤكدة", "واجب على كل مسلم", "مكروهة", "فرض كفاية"],
+        correct: "سنة مؤكدة",
+        note: "صلاة الوتر سنة مؤكدة حرص عليها النبي ﷺ."
+      },
+      {
+        subject: "islamic",
+        diff: "hard",
+        q: "ما الفرق بين (التمائم) و (الرُّقى) المشروعة؟",
+        choices: [
+          "التمائم ما يُعلّق لدفع البلاء وهي محرمة، والرقى المشروعة قراءة القرآن والأدعية الصحيحة",
+          "كلاهما يُعلّق في الرقبة للزينة",
+          "التمائم مشروعة والرقى ممنوعة مطلقاً",
+          "لا فرق بينهما في الحكم الشرعي"
+        ],
+        correct: "التمائم ما يُعلّق لدفع البلاء وهي محرمة، والرقى المشروعة قراءة القرآن والأدعية الصحيحة",
+        note: "التمائم من التعلق بغير الله، أما الرقية بالقرآن والأدعية النبوية فمشروعة."
+      },
+      {
+        subject: "islamic",
+        diff: "hard",
+        q: "من شروط وجوب الزكاة في بهيمة الأنعام أن تكون:",
+        choices: [
+          "سائمة أكثر الحول وبلغت النصاب",
+          "معلوفة طوال العام للتجارة فقط",
+          "دون النصاب الشرعي",
+          "مستخدمة في الحرث والعمل"
+        ],
+        correct: "سائمة أكثر الحول وبلغت النصاب",
+        note: "يُشترط في زكاة بهيمة الأنعام بلوغ النصاب وحولان الحول وأن تكون سائمة (ترعى الكلأ المباح)."
+      },
+
+      // ==================== الدراسات الاجتماعية (8 أسئلة) ====================
+      {
+        subject: "social",
+        diff: "easy",
+        visual: "mapSa",
+        q: "تقع المملكة العربية السعودية في أقصى الجنوب الغربي من قارة:",
+        choices: ["آسيا", "أفريقيا", "أوروبا", "أستراليا"],
+        correct: "آسيا",
+        note: "تقع المملكة في جنوب غرب قارة آسيا وتربط بين قارات العالم القديم."
+      },
+      {
+        subject: "social",
+        diff: "easy",
+        q: "من هو مؤسس المملكة العربية السعودية الحديثة وموحِّدها؟",
+        choices: [
+          "الملك عبدالعزيز بن عبدالرحمن آل سعود",
+          "الإمام محمد بن سعود",
+          "الملك سعود بن عبدالعزيز",
+          "الإمام تركي بن عبدالله"
+        ],
+        correct: "الملك عبدالعزيز بن عبدالرحمن آل سعود",
+        note: "وحّد الملك عبدالعزيز رحمه الله البلاد وأعلن قيام المملكة عام 1351هـ / 1932م."
+      },
+      {
+        subject: "social",
+        diff: "easy",
+        q: "ما عاصمة المملكة العربية السعودية؟",
+        choices: ["الرياض", "جدة", "الدمام", "مكة المكرمة"],
+        correct: "الرياض",
+        note: "مدينة الرياض هي عاصمة المملكة العربية السعودية."
+      },
+      {
+        subject: "social",
+        diff: "medium",
+        q: "أكبر صحراء رملية متصلة في المملكة العربية السعودية وشبه الجزيرة العربية هي:",
+        choices: ["صحراء الربع الخالي", "صحراء النفود الكبير", "صحراء الدهناء", "صحراء الصمان"],
+        correct: "صحراء الربع الخالي",
+        note: "تُعد صحراء الربع الخالي أكبر صحراء رملية متصلة في العالم."
+      },
+      {
+        subject: "social",
+        diff: "medium",
+        q: "ما الهدف الرئيس من مجلس التعاون لدول الخليج العربية؟",
+        choices: [
+          "تحقيق التنسيق والتكامل والترابط بين الدول الأعضاء",
+          "توحيد العملة الأوروبية",
+          "إلغاء الحدود البحرية الدولية",
+          "تنظيم البطولات الأولمبية فقط"
+        ],
+        correct: "تحقيق التنسيق والتكامل والترابط بين الدول الأعضاء",
+        note: "تأسس المجلس عام 1401هـ لتعزيز التعاون والتكامل بين دول الخليج الست."
+      },
+      {
+        subject: "social",
+        diff: "medium",
+        q: "ما البحر الذي يحد المملكة العربية السعودية من جهة الغرب؟",
+        choices: ["البحر الأحمر", "الخليج العربي", "بحر العرب", "البحر المتوسط"],
+        correct: "البحر الأحمر",
+        note: "يقع البحر الأحمر غرب المملكة العربية السعودية."
+      },
+      {
+        subject: "social",
+        diff: "hard",
+        q: "أي من الآتي يُعد من محاور رؤية المملكة 2030 الثلاثة الرئيسة؟",
+        choices: [
+          "مجتمع حيوي، اقتصاد مزدهر، وطن طموح",
+          "الزراعة التقليدية، التعدين، السياحة البحرية",
+          "النقل الجوي، الطاقة الشمسية، التجارة",
+          "التعليم الجامعي، الصناعة، الإسكان"
+        ],
+        correct: "مجتمع حيوي، اقتصاد مزدهر، وطن طموح",
+        note: "ترتكز رؤية السعودية 2030 على ثلاثة محاور: مجتمع حيوي، واقتصاد مزدهر، ووطن طموح."
+      },
+      {
+        subject: "social",
+        diff: "hard",
+        q: "تتولى السلطة التنظيمية في المملكة العربية السعودية سن الأنظمة واللوائح، ويشارك فيها:",
+        choices: ["مجلس الوزراء ومجلس الشورى", "مجلس الأمن الدولي", "هيئة الزكاة والضريبة", "البنك المركزي فقط"],
+        correct: "مجلس الوزراء ومجلس الشورى",
+        note: "تختص السلطة التنظيمية بوضع الأنظمة واللوائح وفق النظام الأساسي للحكم."
+      },
+
+      // ==================== المهارات الرقمية (8 أسئلة) ====================
+      {
+        subject: "digital",
+        diff: "easy",
+        q: "مجموعة من الخطوات المنطقية المتسلسلة لحل مشكلة معينة تُسمى:",
+        choices: ["الخوارزمية", "المتغير", "المصفوفة", "المتصفح"],
+        correct: "الخوارزمية",
+        note: "الخوارزمية هي سلسلة خطوات واضحة ومرتبة للوصول إلى حل المسألة."
+      },
+      {
+        subject: "digital",
+        diff: "easy",
+        q: "أي من الآتي يُعد كلمة مرور قوية وآمنة لحساباتك الرقمية؟",
+        choices: ["Ksa#2030@Naif!", "12345678", "password", "abcdefg"],
+        correct: "Ksa#2030@Naif!",
+        note: "كلمة المرور القوية تجمع بين أحرف كبيرة وصغيرة وأرقام ورموز خاصة."
+      },
+      {
+        subject: "digital",
+        diff: "easy",
+        q: "ما الجهاز الذي يُستخدم لإدخال النصوص والأوامر إلى الحاسب؟",
+        choices: ["لوحة المفاتيح", "الطابعة", "السماعات", "الشاشة"],
+        correct: "لوحة المفاتيح",
+        note: "لوحة المفاتيح من وحدات الإدخال الأساسية في الحاسب."
+      },
+      {
+        subject: "digital",
+        diff: "medium",
+        visual: "codeFlow",
+        q: "في المخططات الانسيابية (Flowcharts)، يُستخدم الشكل المعيّن لتمثيل:",
+        choices: ["اتخاذ القرار (الشرط)", "بداية البرنامج ونهايته", "إدخال البيانات فقط", "طباعة النتائج"],
+        correct: "اتخاذ القرار (الشرط)",
+        note: "الشكل المعيّن يمثل شرطاً منطقياً له مخرجان (نعم أو لا)."
+      },
+      {
+        subject: "digital",
+        diff: "medium",
+        q: "في لغة بايثون (Python)، ما الدالة المستخدمة لطباعة نص على الشاشة؟",
+        choices: ["print()", "input()", "len()", "type()"],
+        correct: "print()",
+        note: "تُستخدم دالة print() لعرض المخرجات والنصوص على الشاشة."
+      },
+      {
+        subject: "digital",
+        diff: "medium",
+        q: "ما وظيفة التحقق بخطوتين (Two-Factor Authentication)؟",
+        choices: [
+          "إضافة طبقة حماية إضافية لتأمين الحساب حتى لو عُرفت كلمة المرور",
+          "تسريع سرعة الإنترنت في المتصفح",
+          "حذف الملفات المؤقتة تلقائياً",
+          "زيادة سعة القرص الصلب"
+        ],
+        correct: "إضافة طبقة حماية إضافية لتأمين الحساب حتى لو عُرفت كلمة المرور",
+        note: "التحقق بخطوتين يطلب رمزاً إضافياً بجانب كلمة المرور لرفع أمان الحساب."
+      },
+      {
+        subject: "digital",
+        diff: "hard",
+        q: "ما ناتج تنفيذ الكود التالي في بايثون: x = 10 // 3 ثم print(x) ؟",
+        choices: ["3", "3.33", "1", "30"],
+        correct: "3",
+        note: "العامل (//) في بايثون يقوم بالقسمة الصحيحة (Floor Division) فيكون الناتج 3."
+      },
+      {
+        subject: "digital",
+        diff: "hard",
+        q: "ما الهجوم السيبراني الذي يعتمد على إرسال رسائل مزيفة لخداع المستخدم وسرقة بياناته؟",
+        choices: ["التصيد الإلكتروني (Phishing)", "النسخ الاحتياطي (Backup)", "التشفير (Encryption)", "التحديث التلقائي"],
+        correct: "التصيد الإلكتروني (Phishing)",
+        note: "التصيد الإلكتروني ينتحل صفة جهات موثوقة لسرقة كلمات المرور والبيانات الحساسة."
+      }
+    ];
+
+    const TIME_BY_DIFF = { easy: 35, medium: 25, hard: 15 };
+
+    let state = {
+      lang: "ar",
+      playerName: "",
+      difficulty: "easy",
+      subject: "all",
+      questions: [],
+      seenQuestions: [],
+      index: 0,
+      score: 0,
+      answered: false,
+      timeLeft: 35,
+      timerId: null
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function syncPlayerBadge() {
+      const val = el("playerNameInput").value.trim();
+      if (state.playerName) {
+        el("headerPlayerBadge").textContent =
+          state.lang === "ar" ? `👤 المشارك: ${state.playerName}` : `👤 Player: ${state.playerName}`;
+      } else if (val) {
+        el("headerPlayerBadge").textContent =
+          state.lang === "ar" ? `👤 المشارك: ${val}` : `👤 Player: ${val}`;
+      } else {
+        el("headerPlayerBadge").textContent =
+          state.lang === "ar" ? "👤 المشارك: لم يُدخل بعد" : "👤 Player: Not entered yet";
+      }
+    }
+
+    el("playerNameInput").addEventListener("input", () => {
+      el("nameError").textContent = "";
+      state.playerName = el("playerNameInput").value.trim();
+      syncPlayerBadge();
+    });
+
+    document.querySelectorAll("#difficultyGrid .option-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#difficultyGrid .option-card").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.difficulty = btn.dataset.diff;
+      });
+    });
+
+    document.querySelectorAll("#subjectGrid .option-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#subjectGrid .option-card").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.subject = btn.dataset.sub;
+      });
+    });
+
+    function buildQuestionSet() {
+      // في التحدي الشامل نجلب 8 أسئلة منوعة من المواد، وفي المادة الواحدة نجلب جميع أسئلتها الـ 8 مع تقديم أسئلة مستوى الصعوبة المختار أولاً
+      if (state.subject === "all") {
+        const diffPool = QUESTIONS.filter((q) => q.diff === state.difficulty);
+        const otherPool = QUESTIONS.filter((q) => q.diff !== state.difficulty);
+        let freshDiff = diffPool.filter((q) => !state.seenQuestions.includes(q.q));
+        if (freshDiff.length < 5) {
+          freshDiff = [...diffPool];
+        }
+        const picked = [
+          ...shuffleArray(freshDiff).slice(0, 5),
+          ...shuffleArray(otherPool).slice(0, 3)
+        ];
+        picked.forEach((q) => state.seenQuestions.push(q.q));
+        return shuffleArray(picked).map((q) => ({
+          ...q,
+          shuffledChoices: shuffleArray(q.choices)
+        }));
+      }
+
+      const subjectQuestions = QUESTIONS.filter((q) => q.subject === state.subject);
+      const priorityDiff = shuffleArray(subjectQuestions.filter((q) => q.diff === state.difficulty));
+      const remaining = shuffleArray(subjectQuestions.filter((q) => q.diff !== state.difficulty));
+      const ordered = [...priorityDiff, ...remaining].slice(0, 8);
+
+      return ordered.map((q) => ({
+        ...q,
+        shuffledChoices: shuffleArray(q.choices)
+      }));
+    }
+
+    function startQuiz() {
+      const enteredName = el("playerNameInput").value.trim();
+      if (!enteredName) {
+        el("nameError").textContent =
+          state.lang === "ar"
+            ? "⚠️ فضلاً اكتب اسم الطالب أولاً لبدء المسابقة."
+            : "⚠️ Please enter the student name first to start.";
+        el("playerNameInput").focus();
+        return;
+      }
+
+      state.playerName = enteredName;
+      syncPlayerBadge();
+
+      state.questions = buildQuestionSet();
+      state.index = 0;
+      state.score = 0;
+
+      el("setupScreen").classList.add("hidden");
+      el("resultScreen").classList.add("hidden");
+      el("quizScreen").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(state.timerId);
+      state.answered = false;
+      el("nextBtn").disabled = true;
+      el("feedbackBox").className = "feedback-box";
+      el("feedbackBox").textContent = "";
+
+      const qObj = state.questions[state.index];
+      const total = state.questions.length;
+
+      el("playerInfoText").textContent =
+        state.lang === "ar" ? `👤 الطالب: ${state.playerName}` : `👤 Student: ${state.playerName}`;
+      el("progressText").textContent =
+        state.lang === "ar"
+          ? `📝 السؤال ${state.index + 1} من ${total}`
+          : `📝 Question ${state.index + 1} of ${total}`;
+      el("scoreText").textContent =
+        state.lang === "ar" ? `⭐ النقاط: ${state.score}` : `⭐ Score: ${state.score}`;
+
+      el("subjectTag").textContent = SUBJECT_NAMES[state.lang][qObj.subject] || qObj.subject;
+      el("diffTag").textContent = DIFF_NAMES[state.lang][qObj.diff] || qObj.diff;
+      el("questionText").textContent = qObj.q;
+
+      const banner = el("questionBanner");
+      const visualBox = el("questionVisual");
+      if (qObj.visual && VISUALS[qObj.visual]) {
+        banner.classList.remove("text-only");
+        visualBox.classList.remove("hidden");
+        visualBox.innerHTML = VISUALS[qObj.visual];
+      } else {
+        banner.classList.add("text-only");
+        visualBox.classList.add("hidden");
+        visualBox.innerHTML = "";
+      }
+
+      const choicesWrap = el("choicesList");
+      choicesWrap.innerHTML = "";
+
+      qObj.shuffledChoices.forEach((choiceText) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice-btn";
+        b.textContent = choiceText;
+        b.addEventListener("click", () => selectAnswer(choiceText, b));
+        choicesWrap.appendChild(b);
+      });
+
+      state.timeLeft = TIME_BY_DIFF[state.difficulty];
+      updateTimerUI();
+
+      state.timerId = setInterval(() => {
+        state.timeLeft--;
+        updateTimerUI();
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerId);
+          timeOutAnswer();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const badge = el("timerBadge");
+      badge.textContent =
+        state.lang === "ar" ? `⏳ الوقت: ${state.timeLeft} ث` : `⏳ Time: ${state.timeLeft}s`;
+      badge.classList.toggle("danger", state.timeLeft <= 5);
+    }
+
+    function selectAnswer(chosenText, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerId);
+
+      const qObj = state.questions[state.index];
+      const allBtns = document.querySelectorAll(".choice-btn");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === qObj.correct) {
+          b.classList.add("correct");
+        }
+      });
+
+      const fb = el("feedbackBox");
+      if (chosenText === qObj.correct) {
+        state.score++;
+        fb.className = "feedback-box show ok";
+        fb.textContent =
+          state.lang === "ar"
+            ? `✅ إجابة صحيحة! ${qObj.note}`
+            : `✅ Correct answer! ${qObj.note}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        fb.className = "feedback-box show bad";
+        fb.textContent =
+          state.lang === "ar"
+            ? `❌ إجابة غير صحيحة. ${qObj.note}`
+            : `❌ Incorrect answer. ${qObj.note}`;
+      }
+
+      el("scoreText").textContent =
+        state.lang === "ar" ? `⭐ النقاط: ${state.score}` : `⭐ Score: ${state.score}`;
+      el("nextBtn").disabled = false;
+      el("nextBtn").textContent =
+        state.index === state.questions.length - 1
+          ? state.lang === "ar"
+            ? "🏁 عرض النتيجة"
+            : "🏁 Show Result"
+          : state.lang === "ar"
+          ? "➡️ السؤال التالي"
+          : "➡️ Next Question";
+    }
+
+    function timeOutAnswer() {
+      if (state.answered) return;
+      state.answered = true;
+      const qObj = state.questions[state.index];
+      const allBtns = document.querySelectorAll(".choice-btn");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === qObj.correct) {
+          b.classList.add("correct");
+        }
+      });
+
+      const fb = el("feedbackBox");
+      fb.className = "feedback-box show bad";
+      fb.textContent =
+        state.lang === "ar"
+          ? `⏰ انتهى الوقت! ${qObj.note}`
+          : `⏰ Time is up! ${qObj.note}`;
+
+      el("nextBtn").disabled = false;
+    }
+
+    el("startQuizBtn").addEventListener("click", startQuiz);
+
+    el("nextBtn").addEventListener("click", () => {
+      if (state.index < state.questions.length - 1) {
+        state.index++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      clearInterval(state.timerId);
+      el("quizScreen").classList.add("hidden");
+      el("resultScreen").classList.remove("hidden");
+
+      const total = state.questions.length;
+      el("resultStudentLine").textContent =
+        state.lang === "ar"
+          ? `🏅 أداء الطالب: ${state.playerName}`
+          : `🏅 Student performance: ${state.playerName}`;
+      el("finalScoreText").textContent = `${state.score} / ${total}`;
+
+      const ratio = total > 0 ? state.score / total : 0;
+      el("resultMessage").textContent =
+        ratio >= 0.8
+          ? state.lang === "ar"
+            ? `🌟 ممتاز يا ${state.playerName}! مستوى رائع جداً.`
+            : `🌟 Great job, ${state.playerName}! Excellent score.`
+          : ratio >= 0.5
+          ? state.lang === "ar"
+            ? `👏 أحسنت يا ${state.playerName}! يمكنك تحقيق نتيجة أعلى في المحاولة القادمة.`
+            : `👏 Good effort, ${state.playerName}! Try again for an even higher score.`
+          : state.lang === "ar"
+          ? `💪 بداية جيدة يا ${state.playerName}، راجع الدرس وحاول مرة أخرى.`
+          : `💪 Nice start, ${state.playerName}! Review and try again.`;
+    }
+
+    el("playAgainBtn").addEventListener("click", startQuiz);
+
+    function goToSetup() {
+      clearInterval(state.timerId);
+      el("quizScreen").classList.add("hidden");
+      el("resultScreen").classList.add("hidden");
+      el("setupScreen").classList.remove("hidden");
+      syncPlayerBadge();
+    }
+
+    el("changePlayerBtn").addEventListener("click", goToSetup);
+    el("backSetupBtn").addEventListener("click", goToSetup);
+
+    el("langToggleBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      const isEn = state.lang === "en";
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+
+      el("langToggleBtn").textContent = isEn ? "🌐 العربية" : "🌐 English";
+      el("uiTitle").textContent = isEn
+        ? "🎓 Grade 9 Quiz — Saudi Curriculum"
+        : "🎓 مسابقة الصف الثالث المتوسط";
+      el("uiSubtitle").textContent = isEn
+        ? "🇸🇦 Saudi Curriculum • Knowledge & Excellence Challenge"
+        : "🇸🇦 المنهج الدراسي السعودي • تحدي المعرفة والتفوق";
+      el("uiWelcome").textContent = isEn
+        ? "🏆 Welcome Champion! Ready for the Challenge?"
+        : "🏆 أهلاً بك يا بطل! مستعد للتحدي؟";
+      el("uiWelcomeSub").textContent = isEn
+        ? "Enter your name, then select difficulty and subject to start"
+        : "اكتب اسمك ثم حدد مستوى الصعوبة والمادة الدراسية لبدء الاختبار التفاعلي";
+      el("uiNameLabel").textContent = isEn ? "✍️ Participating Student Name" : "✍️ اسم الطالب المشارك";
+      el("uiDiffLabel").textContent = isEn
+        ? "⚡ Choose Difficulty (Questions adapt by level):"
+        : "⚡ اختر مستوى الصعوبة (تتغير الأسئلة حسب المستوى):";
+      el("uiSubLabel").textContent = isEn
+        ? "📚 Choose Subject (8 Questions per Subject):"
+        : "📚 اختر المادة الدراسية (8 أسئلة لكل مادة):";
+      el("startQuizBtn").textContent = isEn ? "🚀 Start Quiz Now" : "🚀 ابدأ المسابقة الآن";
+
+      syncPlayerBadge();
+      if (!el("quizScreen").classList.contains("hidden")) {
+        renderQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
